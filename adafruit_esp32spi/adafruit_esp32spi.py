@@ -487,12 +487,21 @@ class ESP_SPIcontrol:
     @property
     def MAC_address_actual(self):
         """A bytearray containing the actual MAC address of the ESP32"""
-        return bytearray(reversed(self.MAC_address))
+        if int(self.firmware_version.split(".")[0]) < 3:
+            return bytearray(reversed(self.MAC_address))
+        else:
+            return bytearray(self.MAC_address)
 
     @property
     def mac_address(self):
         """A bytes containing the actual MAC address of the ESP32"""
         return bytes(self.MAC_address_actual)
+
+    @property
+    def pretty_mac(self):
+        """A string containing the colon-separated actual MAC address
+        of the ESP32"""
+        return ":".join(f"{byte:02x}" for byte in self.mac_address)
 
     def start_scan_networks(self):
         """Begin a scan of visible access points. Follow up with a call
