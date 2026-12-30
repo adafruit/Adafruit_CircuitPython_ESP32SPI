@@ -149,8 +149,8 @@ class Socket:
         :param int bufsize: maximum number of bytes to receive
         """
         buf = bytearray(bufsize)
-        self.recv_into(buf, bufsize)
-        return bytes(buf)
+        num_read = self.recv_into(buf, bufsize)
+        return bytes(buf[:num_read])
 
     def recv_into(self, buffer, nbytes: int = 0):
         """Read bytes from the connected remote address into a given buffer.
